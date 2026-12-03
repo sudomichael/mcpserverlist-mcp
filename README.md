@@ -1,5 +1,7 @@
 # mcpserverlist-mcp
 
+[![sudomichael/mcpserverlist-mcp MCP server](https://glama.ai/mcp/servers/sudomichael/mcpserverlist-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sudomichael/mcpserverlist-mcp)
+
 Stdio MCP server for [MCP Server List](https://mcpserverlist.io). It connects to the hosted service at `https://mcpserverlist.io/mcp` and passes tools through unchanged, so any stdio-only client or directory can use it.
 
 ## What MCP Server List does
