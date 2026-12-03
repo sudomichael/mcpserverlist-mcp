@@ -4,7 +4,12 @@ Stdio MCP server for [MCP Server List](https://mcpserverlist.io). It connects to
 
 ## What MCP Server List does
 
-It helps MCP server authors get their server listed in MCP directories. It checks whether your server is ready to submit, and offers a $99 managed submission service that handles the submissions for you.
+It gets your MCP server listed in MCP directories. The check is free: it reads your public repository and shows which directories fit and what blocks the rest. The paid launch is $49 once per server: we send the submissions, write the web-form answers for the rest, and track every listing for 90 days.
+
+- [List of MCP server directories](https://mcpserverlist.io/directories): every directory, how it takes submissions, what it requires
+- [How to submit an MCP server to directories](https://mcpserverlist.io/guides/submit-mcp-server-to-directories): the step-by-step guide
+- [Best MCP servers](https://mcpserverlist.io/best) and the [full MCP servers list](https://mcpserverlist.io/servers), with install commands for Claude Code, Cursor, VS Code and Codex
+- [Pricing](https://mcpserverlist.io/pricing)
 
 ## Install
 
