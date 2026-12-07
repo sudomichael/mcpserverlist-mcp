@@ -11,7 +11,10 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { z } from "zod";
 import { createProxy } from "../src/proxy.js";
 
-const seenAuth: Array<string | undefined> = [];
+// Authorization header of every request, grouped by the `?c=<tag>` the caller
+// connected with. A client from an earlier test can still have a background
+// stream request in flight, so assertions only look at their own tag.
+const seenAuth = new Map<string, Array<string | undefined>>();
 let http: HttpServer;
 let url: string;
 
@@ -43,7 +46,8 @@ function buildFake(): McpServer {
 
 before(async () => {
   http = createServer(async (req, res) => {
-    seenAuth.push(req.headers.authorization);
+    const tag = new URL(req.url ?? "/", "http://x").searchParams.get("c");
+    if (tag) seenAuth.set(tag, [...(seenAuth.get(tag) ?? []), req.headers.authorization]);
     const chunks: Buffer[] = [];
     for await (const c of req) chunks.push(c as Buffer);
     const body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString()) : undefined;
@@ -61,8 +65,8 @@ after(() => {
   http.close();
 });
 
-async function connectThroughProxy(apiKey?: string) {
-  const proxy = await createProxy({ url, apiKey });
+async function connectThroughProxy(apiKey?: string, tag?: string) {
+  const proxy = await createProxy({ url: tag ? `${url}?c=${tag}` : url, apiKey });
   const [a, b] = InMemoryTransport.createLinkedPair();
   await proxy.server.connect(a);
   const client = new Client({ name: "test", version: "0" }, { capabilities: {} });
@@ -111,19 +115,19 @@ describe("proxy", () => {
   });
 
   it("forwards the Authorization header only when an API key is set", async () => {
-    seenAuth.length = 0;
-    const anon = await connectThroughProxy();
+    const anon = await connectThroughProxy(undefined, "anon");
     await anon.client.listTools();
-    assert.ok(seenAuth.length > 0);
-    assert.ok(seenAuth.every((h) => h === undefined));
+    const anonSeen = seenAuth.get("anon") ?? [];
+    assert.ok(anonSeen.length > 0);
+    assert.ok(anonSeen.every((h) => h === undefined));
     await anon.client.close();
     await anon.proxy.close();
 
-    seenAuth.length = 0;
-    const authed = await connectThroughProxy("sk_test_123");
+    const authed = await connectThroughProxy("sk_test_123", "authed");
     await authed.client.callTool({ name: "echo", arguments: { msg: "x" } });
-    assert.ok(seenAuth.length > 0);
-    assert.ok(seenAuth.every((h) => h === "Bearer sk_test_123"));
+    const authedSeen = seenAuth.get("authed") ?? [];
+    assert.ok(authedSeen.length > 0);
+    assert.ok(authedSeen.every((h) => h === "Bearer sk_test_123"));
     await authed.client.close();
     await authed.proxy.close();
   });
