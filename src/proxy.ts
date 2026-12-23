@@ -38,7 +38,7 @@ export async function createProxy(opts: ProxyOptions = {}): Promise<Proxy> {
   if (opts.apiKey) headers["Authorization"] = `Bearer ${opts.apiKey}`;
 
   const connectRemote = async (): Promise<Client> => {
-    const client = new Client({ name: "mcpserverlist-mcp", version: "0.1.0" }, { capabilities: {} });
+    const client = new Client({ name: "mcpserverlist-mcp", version: "0.1.1" }, { capabilities: {} });
     await client.connect(new StreamableHTTPClientTransport(url, { requestInit: { headers } }));
     return client;
   };
@@ -60,7 +60,7 @@ export async function createProxy(opts: ProxyOptions = {}): Promise<Proxy> {
   };
 
   const server = new Server(
-    { name: info?.name ?? "mcpserverlist-mcp", version: info?.version ?? "0.1.0" },
+    { name: info?.name ?? "mcpserverlist-mcp", version: info?.version ?? "0.1.1" },
     {
       capabilities: {
         tools: {},

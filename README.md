@@ -4,6 +4,18 @@
 
 Stdio MCP server for [MCP Server List](https://mcpserverlist.io). It connects to the hosted service at `https://mcpserverlist.io/mcp` and passes tools through unchanged, so any stdio-only client or directory can use it.
 
+## Publish your MCP server from your AI client
+
+Add it, then say: **publish my MCP server everywhere: https://github.com/you/your-server**
+
+| Tool | What it does |
+| --- | --- |
+| `check_server` | Free. Which directories already list your server and which would take it. |
+| `publish_server` | The exact list, the price ($49 once) and one approval link for you. |
+| `publish_status` | Every directory with its state and listing link. |
+
+No account or API key. Your agent cannot pay or approve for you: you open the link, sign in with GitHub to prove the repo is yours, and pay. Nothing is sent before that. Setup for Claude Code, Cursor and Codex: https://mcpserverlist.io/agents
+
 ## What MCP Server List does
 
 It gets your MCP server listed in MCP directories. The check is free: it reads your public repository and shows which directories fit and what blocks the rest. The paid launch is $49 once per server: we send the submissions, write the web-form answers for the rest, and track every listing for 90 days.
@@ -52,12 +64,12 @@ Or in a JSON config, `{ "mcpServers": { "mcpserverlist": { "url": "https://mcpse
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `MCP_SERVER_LIST_API_KEY` | No | Sent as `Authorization: Bearer <key>`. Only sent when set. |
+| `MCP_SERVER_LIST_API_KEY` | No | Sent as `Authorization: Bearer <key>`. Only sent when set. Not needed to check or publish. |
 | `MCP_SERVER_LIST_URL` | No | Remote endpoint. Default `https://mcpserverlist.io/mcp`. |
 
-## Anonymous vs. API key
+## API key
 
-Discovery and check tools work without a key. Tools that act on your account (your servers, submissions) need an API key, which you get by calling the `create_account` tool. Use `tools/list` for the current set.
+The three tools above need no key. Customers of the API can call the older, detailed tools by name with a key from `create_account`; `https://mcpserverlist.io/mcp?tools=all` lists them.
 
 ## Behavior
 

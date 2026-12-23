@@ -1,27 +1,27 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sudomichael/mcpserverlist-mcp",
-  "title": "MCP Server List",
-  "description": "Check if your MCP server is ready for MCP directories, then get it submitted.",
+  "title": "MCP Lister: submit your MCP server to directories",
+  "description": "Submit your MCP server to the many MCP directories that fit it. Free check, then $49 once.",
   "websiteUrl": "https://mcpserverlist.io",
   "repository": {
     "url": "https://github.com/sudomichael/mcpserverlist-mcp",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "mcpserverlist-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "MCP_SERVER_LIST_API_KEY",
-          "description": "API key from the create_account tool. Optional: only needed for account-owned tools.",
+          "description": "Optional API key for customers of the API. Not needed to check or publish a server.",
           "isRequired": false,
           "isSecret": true
         },

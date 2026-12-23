@@ -1,12 +1,14 @@
 {
   "name": "mcpserverlist-mcp",
-  "version": "0.1.0",
-  "description": "Stdio MCP server that proxies to the hosted MCP Server List service: check whether your MCP server is ready for directories and get it submitted.",
+  "version": "0.1.1",
+  "description": "Submit your MCP server to the many MCP directories that fit it. Free check, then $49 once.",
   "keywords": [
     "mcp",
     "model-context-protocol",
     "mcp-server",
-    "directory"
+    "directory",
+    "submit-mcp-server",
+    "publish-mcp-server"
   ],
   "license": "MIT",
   "type": "module",
