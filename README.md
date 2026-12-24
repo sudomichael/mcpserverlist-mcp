@@ -1,6 +1,7 @@
 # mcpserverlist-mcp
 
 [![sudomichael/mcpserverlist-mcp MCP server](https://glama.ai/mcp/servers/sudomichael/mcpserverlist-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sudomichael/mcpserverlist-mcp)
+[![MCP directories](https://mcpserverlist.io/where-listed/sudomichael/mcpserverlist-mcp/badge.svg)](https://mcpserverlist.io/where-listed/sudomichael/mcpserverlist-mcp)
 
 Stdio MCP server for [MCP Server List](https://mcpserverlist.io). It connects to the hosted service at `https://mcpserverlist.io/mcp` and passes tools through unchanged, so any stdio-only client or directory can use it.
 
@@ -10,7 +11,7 @@ Add it, then say: **publish my MCP server everywhere: https://github.com/you/you
 
 | Tool | What it does |
 | --- | --- |
-| `check_server` | Free. Which directories already list your server and which would take it. |
+| `check_server` | Free, answers in seconds. Where your server is listed, with links, and where it is missing. |
 | `publish_server` | The exact list, the price ($49 once) and one approval link for you. |
 | `publish_status` | Every directory with its state and listing link. |
 
@@ -20,6 +21,7 @@ No account or API key. Your agent cannot pay or approve for you: you open the li
 
 It gets your MCP server listed in MCP directories. The check is free: it reads your public repository and shows which directories fit and what blocks the rest. The paid launch is $49 once per server: we send the submissions, write the web-form answers for the rest, and track every listing for 90 days.
 
+- [Where is my MCP server listed?](https://mcpserverlist.io/where-listed): free live report for any public repository, with a README badge
 - [List of MCP server directories](https://mcpserverlist.io/directories): every directory, how it takes submissions, what it requires
 - [How to submit an MCP server to directories](https://mcpserverlist.io/guides/submit-mcp-server-to-directories): the step-by-step guide
 - [Best MCP servers](https://mcpserverlist.io/best) and the [full MCP servers list](https://mcpserverlist.io/servers), with install commands for Claude Code, Cursor, VS Code and Codex
